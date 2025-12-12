@@ -1,0 +1,60 @@
+<h2>{{ isEditMode ? 'Modifier une séance' : 'Ajouter une séance' }}</h2>
+
+<form #seanceForm="ngForm" (ngSubmit)="submit(seanceForm)">
+
+  <!-- FILM -->
+  <div>
+    <label>Film :</label>
+    <select name="filmId" [(ngModel)]="seance.filmId" required>
+      <option [ngValue]="null">--Choisir un film--</option>
+      <option *ngFor="let f of films" [ngValue]="f.id">{{ f.title }}</option>
+    </select>
+
+    <div *ngIf="seanceForm.submitted && seanceForm.controls['filmId']?.invalid" class="error">
+      Veuillez choisir un film
+    </div>
+  </div>
+
+  <!-- DATE -->
+  <div>
+    <label>Date :</label>
+    <input type="date" name="date" [(ngModel)]="seance.date" required>
+    <div *ngIf="seanceForm.submitted && seanceForm.controls['date']?.invalid" class="error">
+      Veuillez choisir une date valide
+    </div>
+  </div>
+
+  <!-- HEURE -->
+  <div>
+    <label>Heure :</label>
+    <input type="time" name="time" [(ngModel)]="seance.time" required>
+    <div *ngIf="seanceForm.submitted && seanceForm.controls['time']?.invalid" class="error">
+      Veuillez choisir une heure valide
+    </div>
+  </div>
+
+  <!-- SALLE -->
+  <div>
+    <label>Salle :</label>
+    <input type="text" name="room" [(ngModel)]="seance.room" required minlength="1">
+    <div *ngIf="seanceForm.submitted && seanceForm.controls['room']?.invalid" class="error">
+      La salle est obligatoire
+    </div>
+  </div>
+
+  <!-- NOMBRE DE PLACES -->
+  <div>
+    <label>Nombre de places :</label>
+    <input type="number" name="seatsTotal" [(ngModel)]="seance.seatsTotal" required min="1">
+    <div *ngIf="seanceForm.submitted && seanceForm.controls['seatsTotal']?.invalid" class="error">
+      Le nombre de places doit être supérieur à 0
+    </div>
+  </div>
+
+  <!-- BOUTONS -->
+  <button type="submit">{{ isEditMode ? 'Mettre à jour' : 'Ajouter' }}</button>
+  <button *ngIf="isEditMode" type="button" (click)="deleteSeance()">Supprimer</button>
+
+</form>
+
+<p *ngIf="message" class="message">{{ message }}</p>

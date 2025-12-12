@@ -1,0 +1,21 @@
+<div class="container">
+
+  <!-- Si erreur -->
+  <div class="error" *ngIf="errorMessage">
+    {{ errorMessage }}
+  </div>
+
+  <!-- Si film trouvé -->
+  <div class="details" *ngIf="film">
+    <h2>{{ film.title }}</h2>
+
+    <img [src]="film.poster" alt="Affiche du film" class="poster">
+
+    <p><strong>Description :</strong> {{ film.description }}</p>
+    <p><strong>Durée :</strong> {{ film.duration }} min</p>
+    <p><strong>Catégorie :</strong> {{ film.category }}</p>
+
+    <button (click)="goBack()" class="back-btn">Retour</button>
+  </div>
+
+</div>

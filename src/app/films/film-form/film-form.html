@@ -1,0 +1,51 @@
+<h2>{{ isEditMode ? 'Modifier un film' : 'Ajouter un film' }}</h2>
+
+<form #filmForm="ngForm" (ngSubmit)="submit(filmForm)">
+  <div>
+    <label>Titre :</label>
+    <input type="text" name="title" [(ngModel)]="film.title" required minlength="2">
+    <div *ngIf="filmForm.submitted && filmForm.controls['title']?.invalid" class="error">
+      Le titre doit contenir au moins 2 caractères
+    </div>
+  </div>
+
+  <div>
+    <label>Description :</label>
+    <textarea name="description" [(ngModel)]="film.description" required minlength="10"></textarea>
+    <div *ngIf="filmForm.submitted && filmForm.controls['description']?.invalid" class="error">
+      La description doit contenir au moins 10 caractères
+    </div>
+  </div>
+
+  <div>
+    <label>Durée (minutes) :</label>
+    <input type="number" name="duration" [(ngModel)]="film.duration" required min="1">
+    <div *ngIf="filmForm.submitted && filmForm.controls['duration']?.invalid" class="error">
+      La durée doit être supérieure à 0
+    </div>
+  </div>
+
+  <div>
+    <label>Catégorie :</label>
+    <select name="category" [(ngModel)]="film.category" required>
+      <option value="">--Choisir--</option>
+      <option value="Action">Action</option>
+      <option value="Drame">Drame</option>
+      <option value="Famille">Famille</option>
+      <option value="Comédie">Comédie</option>
+    </select>
+    <div *ngIf="filmForm.submitted && filmForm.controls['category']?.invalid" class="error">
+      Veuillez choisir une catégorie
+    </div>
+  </div>
+
+  <div>
+    <label>Affiche (URL) :</label>
+    <input type="text" name="poster" [(ngModel)]="film.poster">
+  </div>
+
+  <button type="submit">{{ isEditMode ? 'Mettre à jour' : 'Ajouter' }}</button>
+  <button *ngIf="isEditMode" type="button" (click)="deleteFilm()">Supprimer</button>
+</form>
+
+<p *ngIf="message" class="message">{{ message }}</p>

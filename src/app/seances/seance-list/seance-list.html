@@ -1,0 +1,38 @@
+<h2>Liste des séances</h2>
+
+<div class="filters">
+  <input type="text" placeholder="Rechercher un film"
+         [(ngModel)]="searchFilm">
+
+  <input type="date" [(ngModel)]="searchDate">
+</div>
+
+<a class="add-btn" routerLink="/seances/add">+ Ajouter une séance</a>
+
+<table>
+  <thead>
+    <tr>
+      <th>Film</th>
+      <th>Date</th>
+      <th>Heure</th>
+      <th>Salle</th>
+      <th>Places</th>
+      <th>Actions</th>
+    </tr>
+  </thead>
+
+  <tbody>
+    <tr *ngFor="let s of filteredSeances()">
+      <td>{{ getFilmTitle(s.filmId) }}</td>
+      <td>{{ s.date }}</td>
+      <td>{{ s.time }}</td>
+      <td>{{ s.room }}</td>
+      <td>{{ s.seatsTaken || 0 }}/{{ s.seatsTotal }}</td>
+
+      <td>
+        <a [routerLink]="['/seances/edit', s.id]" class="edit">Modifier</a>
+        <button (click)="deleteSeance(s.id)" class="delete">Supprimer</button>
+      </td>
+    </tr>
+  </tbody>
+</table>

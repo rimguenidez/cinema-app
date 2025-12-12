@@ -1,0 +1,44 @@
+<h2>Liste des films</h2>
+
+<div class="filters">
+  <!-- Recherche -->
+  <input 
+    type="text" 
+    placeholder="Recherche par titre"
+    [(ngModel)]="searchTitle"
+  >
+
+  <!-- Filtre catégorie -->
+  <select [(ngModel)]="categoryFilter">
+    <option value="">Toutes catégories</option>
+    <option value="Action">Action</option>
+    <option value="Drame">Drame</option>
+    <option value="Famille">Famille</option>
+    <option value="Comédie">Comédie</option>
+    <option value="Horreur">Horreur</option>
+  </select>
+
+  <a routerLink="/films/add" class="add-btn">Ajouter un film</a>
+</div>
+
+<!-- Table des films -->
+<table border="1" cellpadding="5">
+  <tr>
+    <th>Titre</th>
+    <th>Catégorie</th>
+    <th>Durée</th>
+    <th>Actions</th>
+  </tr>
+
+  <!-- Affichage des films filtrés -->
+  <tr *ngFor="let film of filteredFilms()">
+    <td>{{ film.title }}</td>
+    <td>{{ film.category }}</td>
+    <td>{{ film.duration }} min</td>
+    <td>
+      <a [routerLink]="['/films/details', film.id]">Détails</a>
+      <a [routerLink]="['/films/edit', film.id]">Modifier</a>
+      <button (click)="deleteFilm(film.id)">Supprimer</button>
+    </td>
+  </tr>
+</table>

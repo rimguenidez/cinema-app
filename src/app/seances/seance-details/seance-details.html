@@ -1,0 +1,16 @@
+<h2>Détails de la séance</h2>
+
+<div *ngIf="errorMessage" class="error">
+  {{ errorMessage }}
+</div>
+
+<div *ngIf="seance">
+  <p><strong>Film :</strong> {{ film?.title }}</p>
+  <p><strong>Date :</strong> {{ seance.date }}</p>
+  <p><strong>Heure :</strong> {{ seance.time }}</p>
+  <p><strong>Salle :</strong> {{ seance.room }}</p>
+  <p><strong>Total places :</strong> {{ seance.seatsTotal }}</p>
+  <p><strong>Places réservées :</strong> {{ seance.seatsTaken }}</p>
+</div>
+
+<button (click)="goBack()">Retour</button>
